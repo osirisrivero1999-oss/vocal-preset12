@@ -1,0 +1,25 @@
+#include "PluginEditor.h"
+#include "PluginProcessor.h"
+
+MiVocalEditor::MiVocalEditor(MiVocalProcessor& proc) : AudioProcessorEditor(&proc), p(proc) {
+    setSize(400, 300);
+    auto addBtn = [&](juce::TextButton& b, int idx){ addAndMakeVisible(b); b.onClick = [this, idx]{ setPreset(idx); }; };
+    addBtn(b1,0); addBtn(b2,1); addBtn(b3,2); addBtn(b4,3); addBtn(b5,4);
+}
+void MiVocalEditor::setPreset(int i){ p.setCurrentProgram(i); repaint(); }
+void MiVocalEditor::paint(juce::Graphics& g){
+    g.fillAll(juce::Colours::black);
+    g.setColour(juce::Colours::white);
+    g.setFont(22.0f);
+    g.drawText("MiVocal - " + juce::String(kPresets[p.currentPreset].name), 0, 10, getWidth(), 40, juce::Justification::centred);
+}
+void MiVocalEditor::resized(){
+    auto area = getLocalBounds().reduced(20);
+    area.removeFromTop(50);
+    int h = 40;
+    b1.setBounds(area.removeFromTop(h)); area.removeFromTop(5);
+    b2.setBounds(area.removeFromTop(h)); area.removeFromTop(5);
+    b3.setBounds(area.removeFromTop(h)); area.removeFromTop(5);
+    b4.setBounds(area.removeFromTop(h)); area.removeFromTop(5);
+    b5.setBounds(area.removeFromTop(h));
+}
