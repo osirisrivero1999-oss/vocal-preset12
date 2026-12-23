@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.22)
+project(MiVocal VERSION 1.0.0)
+add_subdirectory(JUCE)
+juce_add_plugin(MiVocal
+    COMPANY_NAME "MiVocal"
+    PLUGIN_MANUFACTURER_CODE Mvoc
+    PLUGIN_CODE Mvoc
+    FORMATS VST3 Standalone
+    PRODUCT_NAME "MiVocal"
+)
+target_sources(MiVocal PRIVATE
+    Source/PluginProcessor.cpp
+    Source/PluginEditor.cpp
+)
+target_link_libraries(MiVocal PRIVATE
+    juce::juce_audio_utils
+    juce::juce_dsp
+)
