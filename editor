@@ -1,0 +1,13 @@
+#pragma once
+#include <JuceHeader.h>
+class MiVocalProcessor;
+class MiVocalEditor : public juce::AudioProcessorEditor {
+public:
+    MiVocalEditor(MiVocalProcessor&);
+    void paint(juce::Graphics&) override;
+    void resized() override;
+private:
+    MiVocalProcessor& p;
+    juce::TextButton b1{"Drake"}, b2{"Travis Scott"}, b3{"Bad Bunny"}, b4{"Juice WRLD"}, b5{"Pop Smoke Drill"};
+    void setPreset(int i);
+};
