@@ -1,0 +1,16 @@
+name: Build
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: true }
+      - name: Get JUCE
+        run: git clone --depth 1 https://github.com/juce-framework/JUCE.git
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with: { name: MiVocal-VST3, path: build/MiVocal_artefacts/Release/VST3 }
